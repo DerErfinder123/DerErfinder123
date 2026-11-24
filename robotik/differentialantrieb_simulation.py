@@ -2,6 +2,8 @@ import arcade
 
 BREITE = 1280
 HÖHE = 720
+SCHRITT = 10
+MAX_GESCHWINDIGKEIT = 150
 
 class Roboter:
     def __init__(self):
@@ -15,9 +17,10 @@ class Roboter:
 
     def update(self,delta_time):
         ...
+        
 
     def draw(self):
-        ...
+        arcade.draw_circle_filled(self.x, self.y, 20, arcade.color.RED)
 
 class Simulation(arcade.Window):
     def __init__(self):
@@ -29,6 +32,23 @@ class Simulation(arcade.Window):
     def on_draw(self):
         self.clear()
         self.roboter.draw()
+
+    def on_key_press(self, symbol, modifiers):
+        ...
+        if symbol == arcade.key.W:
+            self.roboter.v_links += SCHRITT
+        if symbol == arcade.key.S:
+            self.roboter.v_links -= SCHRITT
+        if symbol == arcade.key.UP:
+            self.roboter.v_rechts += SCHRITT
+        if symbol == arcade.key.DOWN:
+            self.roboter.v_rechts -= SCHRITT
+
+        self.roboter.v_links = max(-MAX_GESCHWINDIGKEIT, min(MAX_GESCHWINDIGKEIT, self.roboter.v_links))
+        self.roboter.v_rechts = max(-MAX_GESCHWINDIGKEIT, min(MAX_GESCHWINDIGKEIT, self.roboter.v_rechts))
+        print(self.roboter.v_links,self.roboter.v_rechts)
+    def on_update(self, delta_time):
+        self.roboter.update(delta_time)
 
 
 
