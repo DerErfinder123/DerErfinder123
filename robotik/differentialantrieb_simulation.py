@@ -13,14 +13,15 @@ class Roboter:
 
         self.v_links = 0
         self.v_rechts = 0
-        ...
+        self.om = 0
 
     def update(self,delta_time):
-        ...
+        self.x += (self.v_links + self.v_rechts) / 2 * delta_time
         
 
     def draw(self):
         arcade.draw_circle_filled(self.x, self.y, 20, arcade.color.RED)
+        arcade.draw_lbwh_rectangle_filled(self.x, self.y, 10, 5, arcade.color.GRAY)
 
 class Simulation(arcade.Window):
     def __init__(self):
