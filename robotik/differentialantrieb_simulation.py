@@ -1,4 +1,6 @@
 import arcade
+from math import sin, cos
+RADABSTAND = 20
 
 BREITE = 1280
 HÖHE = 720
@@ -15,10 +17,14 @@ class Roboter:
         self.v_rechts = 0
 
     def update(self, delta_time):
-        self.x += (self.v_links + self.v_rechts) / 2 * delta_time
+        self.winkel = delta_time * (self.v_rechts - self.v_links) / RADABSTAND
+        self.x += (self.v_links + self.v_rechts) / 2 * delta_time * cos(self.winkel)
+        self.y += (self.v_links + self.v_rechts) / 2 * delta_time * sin(self.winkel)
+
 
     def draw(self):
         arcade.draw_circle_filled(self.x, self.y, 20, arcade.color.RED)
+        arcade.draw_line(self.x, self.y, self.x + 40 * cos(self.winkel), self.y + 40 * sin(self.winkel), arcade.color.WHITE, 4)
 
 class Simulation(arcade.Window):
     def __init__(self):
@@ -39,7 +45,6 @@ class Simulation(arcade.Window):
             self.roboter.v_rechts -= SCHRITT
             
         self.roboter.v_links = max(-MAX_GESCHWINDIGKEIT, min(MAX_GESCHWINDIGKEIT, self.roboter.v_links))
-        self.roboter.v_rechts = max(-MAX_GESCHWINDIGKEIT, min(MAX_GESCHWINDIGKEIT, self.roboter.v_rechts))
 
     def on_update(self, delta_time):
         self.roboter.update(delta_time)
