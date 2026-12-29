@@ -24,7 +24,6 @@ class Roboter:
 
     def draw(self):
         arcade.draw_circle_filled(self.x, self.y, 20, arcade.color.RED)
-        arcade.draw_line(self.x, self.y, self.x + 40 * cos(self.winkel), self.y + 40 * sin(self.winkel), arcade.color.WHITE, 4)
 
 class Simulation(arcade.Window):
     def __init__(self):
